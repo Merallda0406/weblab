@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebLab v2 — Pemrograman Web Dasar</title>
+<style>
+:root{--navy:#17324d;--blue:#2463eb;--bg:#f5f7fa;--ink:#1f2937;--muted:#5b6573}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.25rem}nav{display:flex;gap:.4rem;flex-wrap:wrap}button{border:0;border-radius:.55rem;padding:.6rem .9rem;cursor:pointer;font-weight:650;font-family:inherit}
+nav button{background:#294b6c;color:#fff}nav button[aria-current=page]{background:#fff;color:var(--navy)}
+main{max-width:1050px;margin:1.5rem auto;padding:0 1rem}.panel,.card{background:#fff;border:1px solid #dce3ea;border-radius:1rem;padding:1.25rem;margin-bottom:1rem}
+h1,h2,h3{line-height:1.2;color:var(--navy)}h1{font-size:clamp(1.6rem,4vw,2.6rem);margin:.3rem 0}.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}.primary{background:var(--blue);color:#fff}.secondary{background:#e8eef6;color:var(--navy)}.muted{color:var(--muted)}
+pre,code{font-family:ui-monospace,Consolas,monospace}pre{overflow:auto;background:#111827;color:#e5edf8;padding:1rem;border-radius:.7rem;font-size:.9rem}:not(pre)>code{background:#eef2f7;padding:.1em .35em;border-radius:.3em}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border:1px solid #dce3ea;padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#eef2f7}.scroll{overflow-x:auto}
+label{display:block;margin:.4rem 0}.question{padding:1rem;background:#f7f9fc;border-radius:.7rem;margin:.8rem 0}.feedback{padding:.8rem;border-radius:.6rem;margin-top:.7rem}.ok{background:#e8f5ee;color:#125c3a}.no{background:#fff0ee;color:#8a1c13}.info{background:#eef4ff;color:#1c3d7a}
+.progress{height:8px;background:#dce3ea;border-radius:9px;overflow:hidden}.progress span{display:block;background:var(--blue);height:100%;width:0;transition:width .3s}
+.hidden{display:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:760px){.two{grid-template-columns:1fr}nav{width:100%}nav button{flex:1}}
+textarea{width:100%;height:300px;font:.88rem/1.5 ui-monospace,Consolas,monospace;padding:.7rem;border:1px solid #b9c4d0;border-radius:.6rem;resize:vertical;tab-size:2}iframe{width:100%;height:300px;border:1px solid #b9c4d0;border-radius:.6rem;background:#fff}
+select{padding:.5rem;border-radius:.5rem;border:1px solid #b9c4d0;font:inherit}.box{border:2px dashed #2463eb;padding:10px;background:#e8f0ff;text-align:center;font-size:.85rem}.box .b{border:3px solid #17324d;padding:10px;background:#fff7e0}.box .p{padding:10px;background:#e8f5ee;border:1px dashed #18794e}.box .c{background:#fff;padding:6px;border:1px solid #999}
+details{margin:.4rem 0}summary{cursor:pointer;font-weight:650}footer{text-align:center;color:var(--muted);padding:2rem 1rem}:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="brand">⌘ WebLab <small style="font-weight:400">v2 / Pemrograman Web Dasar</small></div>
+<nav aria-label="Navigasi utama"><button data-p="home" aria-current="page">Beranda</button><button data-p="html">Materi HTML</button><button data-p="css">Materi CSS</button><button data-p="lab">Lab Kode</button><button data-p="quiz">Latihan</button><button data-p="help">Bantuan</button></nav></header>
+<main>
+
+<section id="home" class="page">
+<div class="panel"><div class="eyebrow">E-modul interaktif · Informatika Kelas XII</div><h1>Belajar HTML & CSS dengan mencoba</h1><p>Pelajari struktur halaman, atur tampilannya, tulis kode sungguhan di Lab Kode, lalu ukur pemahamanmu.</p>
+<div class="progress" aria-label="Progres belajar"><span id="pbar"></span></div><p id="ptext" class="muted"></p><button class="primary" data-p="html">Mulai belajar →</button></div>
+<div class="grid">
+<article class="card"><h2>01 · HTML</h2><p>Kerangka, judul, paragraf, atribut, daftar, gambar, tautan.</p><button class="secondary" data-p="html">Buka</button></article>
+<article class="card"><h2>02 · CSS</h2><p>Selector, properti, warna, box model, dan tempat menulis CSS.</p><button class="secondary" data-p="css">Buka</button></article>
+<article class="card"><h2>03 · Lab Kode</h2><p>Editor HTML+CSS dengan pratinjau langsung dan pemeriksa kode.</p><button class="secondary" data-p="lab">Coba</button></article>
+<article class="card"><h2>04 · Latihan</h2><p>Latihan cepat 3 soal atau bank 10 soal dengan ringkasan per TP.</p><button class="secondary" data-p="quiz">Mulai</button></article>
+<article class="card"><h2>05 · Bantuan</h2><p>Kesalahan umum, daftar periksa proyek, dan glosarium.</p><button class="secondary" data-p="help">Buka</button></article></div>
+<div class="panel"><h2>Tujuan belajar</h2><ul><li>Menjelaskan fungsi HTML dan CSS serta perbedaannya (TP 1).</li><li>Menulis kerangka dokumen HTML: html, head, body (TP 2).</li><li>Menerapkan selector class dan properti CSS dasar (TP 3).</li><li>Membuat halaman profil sederhana tanpa kesalahan sintaks (TP 4).</li></ul>
+<p class="muted">Berjalan tanpa internet. Progres tersimpan di browser perangkat ini. Materi perlu divalidasi guru/ahli sebelum dipakai secara formal.</p></div>
+</section>
+
+<section id="html" class="page hidden"><div class="panel"><div class="eyebrow">Modul 1</div><h1>HTML: struktur halaman</h1>
+<p>HTML (HyperText Markup Language) menandai <strong>struktur dan isi</strong> halaman memakai <em>tag</em>. Sebagian besar elemen punya tag pembuka dan penutup (<code>&lt;p&gt;…&lt;/p&gt;</code>); ada yang tanpa penutup, seperti <code>&lt;img&gt;</code> dan <code>&lt;br&gt;</code>.</p>
+<h2>1. Kerangka dasar</h2>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="id"&gt;
+  &lt;head&gt;
+    &lt;title&gt;Halaman Saya&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Halo, dunia!&lt;/h1&gt;
+    &lt;p&gt;Ini paragraf pertama saya.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<div class="scroll"><table><tr><th>Bagian</th><th>Fungsi</th></tr><tr><td><code>&lt;!doctype html&gt;</code></td><td>Memberi tahu browser bahwa ini dokumen HTML.</td></tr><tr><td><code>&lt;html lang="id"&gt;</code></td><td>Pembungkus seluruh halaman; bahasa Indonesia.</td></tr><tr><td><code>&lt;head&gt;</code></td><td>Informasi halaman yang tidak tampil di area halaman (title, style).</td></tr><tr><td><code>&lt;title&gt;</code></td><td>Judul yang muncul di <em>tab</em> browser.</td></tr><tr><td><code>&lt;body&gt;</code></td><td>Konten yang tampil di area halaman.</td></tr></table></div>
+<h2>2. Elemen yang sering dipakai</h2>
+<div class="scroll"><table><tr><th>Elemen</th><th>Fungsi</th><th>Contoh</th></tr>
+<tr><td><code>h1</code>–<code>h6</code></td><td>Judul; h1 terbesar, biasanya dipakai sekali.</td><td><code>&lt;h2&gt;Tentang Kami&lt;/h2&gt;</code></td></tr>
+<tr><td><code>p</code></td><td>Paragraf</td><td><code>&lt;p&gt;Teks&lt;/p&gt;</code></td></tr>
+<tr><td><code>strong</code> / <code>em</code></td><td>Penting (tebal) / penekanan (miring)</td><td><code>&lt;strong&gt;Penting&lt;/strong&gt;</code></td></tr>
+<tr><td><code>br</code> / <code>hr</code></td><td>Pindah baris / garis pemisah</td><td><code>Baris 1&lt;br&gt;Baris 2</code></td></tr>
+<tr><td><code>ul</code>, <code>ol</code>, <code>li</code></td><td>Daftar berpoin / bernomor</td><td><code>&lt;ul&gt;&lt;li&gt;Membaca&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+<tr><td><code>img</code></td><td>Gambar; <code>alt</code> = deskripsi</td><td><code>&lt;img src="foto.jpg" alt="Foto saya"&gt;</code></td></tr>
+<tr><td><code>a</code></td><td>Tautan</td><td><code>&lt;a href="https://developer.mozilla.org"&gt;MDN&lt;/a&gt;</code></td></tr>
+<tr><td><code>div</code></td><td>Wadah pengelompok elemen</td><td><code>&lt;div class="kartu"&gt;…&lt;/div&gt;</code></td></tr></table></div>
+<h2>3. Atribut</h2><p>Informasi tambahan di tag pembuka dengan pola <code>nama="nilai"</code>, misalnya <code>class="kartu"</code>, <code>id="judul-utama"</code>, <code>src</code>, <code>alt</code>. Atribut <code>class</code> dan <code>id</code> dipakai CSS untuk menunjuk elemen.</p>
+<h2>4. Aturan penulisan rapi</h2><ul><li>Tutup tag dengan urutan terbalik: benar <code>&lt;div&gt;&lt;p&gt;Teks&lt;/p&gt;&lt;/div&gt;</code>, salah <code>&lt;div&gt;&lt;p&gt;Teks&lt;/div&gt;&lt;/p&gt;</code>.</li><li>Gunakan indentasi untuk elemen di dalam elemen lain.</li><li>Komentar: <code>&lt;!-- catatan --&gt;</code> (tidak tampil).</li></ul>
+<h2>Coba pikirkan</h2><div class="question"><p>Teks di dalam <code>&lt;title&gt;</code> akan muncul di …</p>
+<label><input type="radio" name="h1q" value="0"> paragraf pertama halaman</label><label><input type="radio" name="h1q" value="1"> tab browser</label><label><input type="radio" name="h1q" value="2"> dalam sebuah gambar</label>
+<button class="secondary" id="chkH">Periksa</button><div id="fbH" aria-live="polite"></div></div>
+<p><button class="primary" data-p="css">Lanjut ke CSS →</button></p></div></section>
+
+<section id="css" class="page hidden"><div class="panel"><div class="eyebrow">Modul 2</div><h1>CSS: mengatur tampilan</h1>
+<p>CSS (Cascading Style Sheets) mengatur <strong>tampilan</strong> elemen HTML. Satu aturan = <em>selector</em> + deklarasi di dalam <code>{ }</code>. Setiap deklarasi berpola <code>properti: nilai;</code></p>
+<pre><code>.kartu {
+  color: #17324d;
+  background-color: #e8eef6;
+  padding: 16px;
+  border-radius: 8px;
+}</code></pre>
+<h2>1. Selector</h2><div class="scroll"><table><tr><th>Jenis</th><th>Penulisan</th><th>Dipakai di HTML</th></tr><tr><td>Elemen</td><td><code>p { … }</code></td><td>Semua <code>&lt;p&gt;</code></td></tr><tr><td>Class</td><td><code>.kartu { … }</code> (titik)</td><td><code>&lt;div class="kartu"&gt;</code>; boleh banyak elemen</td></tr><tr><td>Id</td><td><code>#judul-utama { … }</code> (pagar)</td><td><code>&lt;h1 id="judul-utama"&gt;</code>; unik</td></tr><tr><td>Gabungan</td><td><code>h1, p { … }</code></td><td>Beberapa elemen sekaligus</td></tr></table></div>
+<h2>2. Properti dasar</h2><div class="scroll"><table><tr><th>Properti</th><th>Fungsi</th><th>Contoh nilai</th></tr><tr><td>color</td><td>Warna teks</td><td>blue, #17324d</td></tr><tr><td>background-color</td><td>Warna latar</td><td>#e8eef6</td></tr><tr><td>font-size</td><td>Ukuran huruf</td><td>18px</td></tr><tr><td>font-family</td><td>Jenis huruf</td><td>Arial, sans-serif</td></tr><tr><td>text-align</td><td>Perataan teks</td><td>center</td></tr><tr><td>padding</td><td>Jarak isi ke tepi (di dalam)</td><td>16px</td></tr><tr><td>margin</td><td>Jarak ke elemen lain (di luar)</td><td>16px</td></tr><tr><td>border</td><td>Garis tepi</td><td>1px solid #000000</td></tr><tr><td>border-radius</td><td>Sudut membulat</td><td>8px</td></tr></table></div>
+<p><strong>Warna:</strong> nama (<code>red</code>), heksadesimal (<code>#17324d</code>), atau <code>rgb(23, 50, 77)</code>. <strong>Ukuran:</strong> <code>16px</code> atau <code>50%</code>.</p>
+<h2>3. Box model</h2><p>Setiap elemen adalah kotak berlapis, dari dalam ke luar: content → padding → border → margin.</p>
+<div class="box">margin<div class="b">border<div class="p">padding<div class="c">content</div></div></div></div>
+<h2>4. Tempat menulis CSS</h2><p>(1) <em>inline</em> pada atribut <code>style</code>, (2) <em>internal</em> di <code>&lt;style&gt;</code> dalam <code>&lt;head&gt;</code> (dipakai di proyek ini), (3) <em>eksternal</em> di berkas <code>.css</code>. Komentar CSS: <code>/* catatan */</code>.</p>
+<pre><code>&lt;head&gt;
+  &lt;title&gt;Profilku&lt;/title&gt;
+  &lt;style&gt;
+    .judul { color: blue; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 class="judul"&gt;Profilku&lt;/h1&gt;
+&lt;/body&gt;</code></pre>
+<h2>Soal selector</h2><div class="question"><p>Selector untuk elemen dengan <code>class="kartu"</code> adalah …</p>
+<label><input type="radio" name="cq" value="0"> <code>#kartu</code></label><label><input type="radio" name="cq" value="1"> <code>.kartu</code></label><label><input type="radio" name="cq" value="2"> <code>kartu()</code></label>
+<button class="secondary" id="chkC">Periksa</button><div id="fbC" aria-live="polite"></div></div>
+<p><button class="primary" data-p="lab">Ke Lab Kode →</button></p></div></section>
+
+<section id="lab" class="page hidden"><div class="panel"><div class="eyebrow">Eksperimen</div><h1>Lab Kode</h1>
+<p>Tulis atau ubah kode HTML + CSS di kiri; pratinjau di kanan langsung berubah. Klik <strong>Periksa kode</strong> untuk mencocokkan dengan daftar cek proyek.</p>
+<p><label for="chal">Pilih tantangan:</label><select id="chal"><option value="0">1 · Bebas: halaman profil</option><option value="1">2 · Perbaiki 3 kesalahan</option><option value="2">3 · Kerangka kosong (isi sendiri)</option></select> <button class="secondary" id="reset">Reset</button> <button class="primary" id="chk">Periksa kode</button></p>
+<p id="chalInfo" class="feedback info"></p>
+<div class="two"><div><label for="code"><strong>Kode</strong></label><textarea id="code" spellcheck="false" aria-label="Editor kode"></textarea></div><div><label><strong>Pratinjau</strong></label><iframe id="prev" sandbox title="Pratinjau"></iframe></div></div>
+<div id="report" aria-live="polite"></div></div></section>
+
+<section id="quiz" class="page hidden"><div class="panel"><div class="eyebrow">Evaluasi formatif</div><h1>Latihan</h1>
+<div id="qmenu"><p>Pilih mode:</p><button class="primary" id="mQuick">Latihan cepat (3 soal)</button> <button class="secondary" id="mFull">Bank soal (10 soal)</button><p id="best" class="muted"></p></div>
+<div id="qrun" class="hidden"><div class="progress"><span id="qbar"></span></div><p id="qcount" class="muted"></p><div id="qbox" class="question"></div><button id="qchk" class="primary">Periksa jawaban</button> <button id="qnext" class="secondary hidden">Berikutnya →</button><div id="qfb" aria-live="polite"></div></div>
+<div id="qres" class="hidden"></div></div></section>
+
+<section id="help" class="page hidden"><div class="panel"><div class="eyebrow">Bantuan</div><h1>Kesalahan umum & daftar periksa</h1>
+<div class="scroll"><table><tr><th>Kesalahan</th><th>Gejala</th><th>Solusi</th></tr>
+<tr><td>Tag tidak ditutup</td><td>Tampilan berantakan</td><td>Pastikan tiap tag pembuka punya penutup.</td></tr>
+<tr><td>Lupa <code>:</code> atau <code>;</code> di CSS</td><td>Properti tidak berpengaruh</td><td>Pola: <code>color: blue;</code></td></tr>
+<tr><td>Selector salah jenis</td><td>CSS tidak mengubah elemen</td><td>Class = <code>.nama</code>, id = <code>#nama</code>; samakan dengan atribut HTML (huruf besar/kecil dibedakan).</td></tr>
+<tr><td>Perubahan tidak tampil</td><td>Versi lama muncul</td><td>Simpan (Ctrl+S), muat ulang (F5).</td></tr>
+<tr><td>Ekstensi salah</td><td>Berkas terbuka sebagai teks</td><td>Pastikan berakhiran <code>.html</code>, bukan <code>.html.txt</code>.</td></tr>
+<tr><td>Kurung kurawal tak berpasangan</td><td>CSS di bawahnya mati</td><td>Setiap <code>{</code> harus punya <code>}</code>.</td></tr></table></div>
+<h2>Daftar periksa proyek halaman profil</h2><ul style="list-style:none;padding:0"><li><label><input type="checkbox"> Kerangka html, head (dengan title), body lengkap</label></li><li><label><input type="checkbox"> Minimal judul, paragraf, dan satu elemen lain (daftar/gambar)</label></li><li><label><input type="checkbox"> Satu selector class dengan minimal 3 properti CSS</label></li><li><label><input type="checkbox"> Atribut class di HTML sama persis dengan di CSS</label></li><li><label><input type="checkbox"> Tidak ada kesalahan sintaks; tampil benar di browser</label></li><li><label><input type="checkbox"> Tampilan rapi dan teks mudah dibaca</label></li></ul>
+<h2>Glosarium singkat</h2>
+<details><summary>Atribut</summary>Informasi tambahan di tag pembuka, mis. class, id, src, alt.</details><details><summary>Browser</summary>Aplikasi untuk membuka halaman web, mis. Chrome atau Edge.</details><details><summary>Deklarasi</summary>Pasangan properti dan nilai: <code>color: blue;</code></details><details><summary>Elemen</summary>Bagian HTML: tag pembuka, isi, dan (umumnya) tag penutup.</details><details><summary>Padding & margin</summary>Padding = jarak isi ke tepi; margin = jarak ke elemen lain.</details><details><summary>Selector</summary>Penunjuk elemen yang diatur CSS, mis. <code>.kartu</code> atau <code>p</code>.</details><details><summary>Sintaks</summary>Aturan penulisan kode; kesalahan kecil dapat mengubah tampilan.</details><details><summary>Tag</summary>Penanda HTML dalam kurung sudut, mis. <code>&lt;p&gt;</code>.</details>
+</div></section>
+</main>
+<footer>WebLab v2 · HTML, CSS, JavaScript vanilla · Merallda Prisca Daniza · 2026</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let st={};try{st=JSON.parse(localStorage.getItem('weblab2')||'{}')}catch(e){}
+st.seen=st.seen||{};
+function save(){try{localStorage.setItem('weblab2',JSON.stringify(st))}catch(e){}}
+function prog(){const k=['html','css','lab','quiz'],n=k.filter(x=>st.seen[x]).length;$('#pbar').style.width=n/4*100+'%';$('#ptext').textContent=`Progres: ${n} dari 4 bagian dibuka`+(st.best?` · skor terbaik bank soal: ${st.best}/10`:'')}
+function show(id){$$('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===id?'page':'false'));st.seen[id]=1;save();prog();scrollTo({top:0})}
+$$('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));
+function mini(name,right,msgOk,msgNo,fb){const v=document.querySelector(`input[name=${name}]:checked`),e=$(fb);e.className='feedback '+(v&&v.value==right?'ok':'no');e.textContent=!v?'Pilih jawaban dulu.':v.value==right?msgOk:msgNo}
+$('#chkH').onclick=()=>mini('h1q',1,'Benar. Title tampil di tab browser, bukan di dalam halaman.','Belum tepat. Title adalah judul pada tab browser.','#fbH');
+$('#chkC').onclick=()=>mini('cq',1,'Benar. Selector class diawali titik.','Belum tepat. Titik (.) untuk class, pagar (#) untuk id.','#fbC');
+
+/* ===== LAB ===== */
+const L=["<!doctype html>\n<html lang=\"id\">\n<head>\n  <title>Profil Kelas</title>\n  <style>\n    .kartu {\n      color: #17324d;\n      background-color: #e8eef6;\n      padding: 16px;\n      border-radius: 8px;\n    }\n    .judul { text-align: center; }\n  </style>\n</head>\n<body>\n  <div class=\"kartu\">\n    <h1 class=\"judul\">Kelas XII A</h1>\n    <p>Kami belajar HTML dan CSS bersama.</p>\n    <ul>\n      <li>Membuat halaman web</li>\n      <li>Mengatur tampilan dengan CSS</li>\n    </ul>\n  </div>\n</body>\n</html>",
+"<!doctype html>\n<html lang=\"id\">\n<head>\n  <style>\n    .isi { color red }\n    .kartu {\n      background-color: #e8eef6\n      padding: 16px;\n    }\n  </style>\n</head>\n<body>\n  <p class=\"isi\">Halo semua\n  <h1>Judul</h1>\n</body>\n</html>",
+"<!doctype html>\n<html lang=\"id\">\n<head>\n  <!-- tulis title dan style di sini -->\n</head>\n<body>\n  <!-- tulis konten di sini -->\n</body>\n</html>"];
+const LI=["Ubah warna, ukuran huruf, atau jarak, lalu lihat pratinjaunya. Coba tambah elemen atau class baru.","Kode ini punya beberapa kesalahan (titik dua, titik koma, tag penutup, title). Perbaiki sampai semua butir pemeriksa hijau.","Lengkapi kerangka: isi title, tambah h1 dan p, buat style dengan class berisi minimal 3 properti, lalu pasang class itu."];
+const ta=$('#code'),fr=$('#prev');
+function upd(){fr.srcdoc=ta.value}
+function load(){const i=$('#chal').value;ta.value=L[i];$('#chalInfo').textContent=LI[i];$('#report').innerHTML='';upd()}
+ta.addEventListener('input',upd);$('#chal').onchange=load;$('#reset').onclick=load;
+ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end')}});
+function check(c){
+ const css=(c.match(/<style[^>]*>([\s\S]*?)<\/style>/i)||[,''])[1],decl=[];
+ css.replace(/\{([^}]*)\}/g,(m,b)=>b.split(';').forEach(x=>x.trim()&&decl.push(x.trim())));
+ const good=decl.filter(d=>/^[\w-]+\s*:\s*[^:\n]+$/.test(d)),bal=(css.match(/\{/g)||[]).length===(css.match(/\}/g)||[]).length;
+ const pairs=['html','head','body','title','style','div','p','h1','h2','ul','li'].filter(t=>(c.match(new RegExp('<'+t+'[\\s>]','gi'))||[]).length!==(c.match(new RegExp('</'+t+'>','gi'))||[]).length);
+ const cls=[...css.matchAll(/\.([\w-]+)\s*[{,]/g)].map(m=>m[1]),used=[...c.matchAll(/class\s*=\s*["']([^"']+)["']/gi)].flatMap(m=>m[1].split(/\s+/));
+ const title=/<title>\s*\S[\s\S]*?<\/title>/i.test(c);
+ return[
+ [/<!doctype html>/i.test(c)&&/<html[\s>]/i.test(c)&&/<head>/i.test(c)&&title&&/<body>/i.test(c),'Struktur HTML lengkap (doctype, html, head dengan title berisi, body)','Periksa doctype, html, head, title (harus ada isinya), dan body.'],
+ [!pairs.length,'Semua tag punya pasangan penutup','Tag belum berpasangan: '+pairs.join(', ')],
+ [cls.some(x=>used.includes(x)),'Selector class berfungsi pada elemen yang dituju','Pastikan ada .nama di CSS dan class="nama" yang sama di HTML.'],
+ [good.length>=3,'Minimal tiga properti CSS valid','Baru ada '+good.length+' deklarasi valid.'],
+ [good.length===decl.length&&bal&&css.trim()!=='','Tidak ada kesalahan sintaks CSS (titik dua, titik koma, kurung kurawal)',(decl.length-good.length)+' deklarasi bermasalah (cek : dan ;)'+(bal?'':'; kurung kurawal tidak seimbang')]];
+}
+$('#chk').onclick=()=>{const r=check(ta.value),n=r.filter(x=>x[0]).length;$('#report').innerHTML=`<h3>Hasil pemeriksaan: ${n} dari 5</h3><ul style="list-style:none;padding:0">`+r.map(x=>`<li class="feedback ${x[0]?'ok':'no'}">${x[0]?'✓':'✗'} ${x[1]}${x[0]?'':'<br><small>Petunjuk: '+x[2]+'</small>'}</li>`).join('')+'</ul>'+(n===5?'<p class="feedback ok"><strong>Semua butir terpenuhi.</strong> Salin kode ke VS Code/Notepad dan simpan sebagai profil.html.</p>':'')};
+load();
+
+/* ===== LATIHAN ===== */
+const B=[
+[1,'HTML adalah singkatan dari …',['HyperText Markup Language','High Text Modern Language','Hyperlink and Text Markup Level','HyperText Machine Language'],0,'HTML = HyperText Markup Language.'],
+[1,'Fungsi utama CSS adalah …',['Menyimpan data pengunjung','Menyusun struktur dan isi halaman','Mengatur tampilan: warna, ukuran teks, jarak','Menghubungkan halaman ke internet'],2,'CSS mengatur tampilan; struktur dan isi adalah tugas HTML.'],
+[1,'Pernyataan paling tepat tentang HTML dan CSS …',['HTML mengatur warna, CSS menyusun isi','HTML menyusun struktur dan isi, CSS mengatur tampilannya','Keduanya hanya mengatur warna','HTML hanya bisa dipakai jika CSS dihapus'],1,'HTML tetap tampil tanpa CSS, hanya polos.'],
+[2,'Bagian HTML yang memuat konten tampil di halaman adalah …',['&lt;head&gt;','&lt;body&gt;','&lt;title&gt;','&lt;html&gt;'],1,'body memuat konten yang tampil; head memuat informasi halaman.'],
+[2,'Teks di dalam &lt;title&gt; muncul di …',['Paragraf pertama','Bagian bawah halaman','Dalam gambar','Tab (judul jendela) browser'],3,'Title tampil di tab browser, bukan di halaman.'],
+[2,'Urutan kerangka dokumen HTML yang benar …',['body → head → html','html → body → head','html → head → body','head → html → body'],2,'html membungkus head, lalu body.'],
+[3,'Selector untuk class="judul" ditulis …',['.judul','#judul','judul()','*judul'],0,'Class diawali titik; pagar untuk id.'],
+[3,'Agar teks elemen ber-class “info” merah, aturan yang benar …',['#info { color: red; }','info { color = red; }','.info { red: color; }','.info { color: red; }'],3,'Pola: .class { properti: nilai; }'],
+[3,'Kesalahan pada <code>.kartu { background-color #e8eef6; }</code> …',['Titik pada selector tidak boleh','Kurang titik dua setelah nama properti','Nilai warna tidak boleh memakai #','Kurung kurawal harus kurung biasa'],1,'Deklarasi berpola properti: nilai;'],
+[3,'HTML <code>&lt;div id="profil"&gt;</code> dan CSS <code>.profil { color: blue; }</code>, teks tidak berubah. Penyebab paling mungkin …',['Biru tidak didukung browser','HTML belum dibuka di browser','Selector class dipakai untuk elemen ber-id','Properti color tidak ada'],2,'Id butuh #profil, atau ubah HTML menjadi class="profil".']];
+let Q=[],qi=0,sc=0,done=false,mode='';const tpOK={1:0,2:0,3:0};
+function start(m){mode=m;qi=sc=0;tpOK[1]=tpOK[2]=tpOK[3]=0;Q=m==='full'?[...B]:[1,2,3].map(t=>{const g=B.filter(x=>x[0]===t);return g[Math.floor(Math.random()*g.length)]});$('#qmenu').classList.add('hidden');$('#qres').classList.add('hidden');$('#qrun').classList.remove('hidden');rq()}
+function rq(){const q=Q[qi];$('#qcount').textContent=`Soal ${qi+1} dari ${Q.length} · TP ${q[0]}`;$('#qbar').style.width=qi/Q.length*100+'%';$('#qbox').innerHTML='<p><strong>'+q[1]+'</strong></p>'+q[2].map((o,i)=>`<label><input type="radio" name="qo" value="${i}"> ${o}</label>`).join('');$('#qfb').textContent='';$('#qfb').className='';$('#qnext').classList.add('hidden');$('#qchk').classList.remove('hidden');done=false}
+$('#qchk').onclick=()=>{if(done)return;const s=document.querySelector('input[name=qo]:checked'),f=$('#qfb');if(!s){f.className='feedback no';f.textContent='Pilih jawaban dulu.';return}const q=Q[qi],ok=+s.value===q[3];if(ok){sc++;tpOK[q[0]]++}f.className='feedback '+(ok?'ok':'no');f.innerHTML=(ok?'Benar. ':'Belum tepat. ')+q[4];done=true;$('#qchk').classList.add('hidden');$('#qnext').textContent=qi<Q.length-1?'Berikutnya →':'Lihat hasil →';$('#qnext').classList.remove('hidden')};
+const adv=p=>p<=40?'Remedial seluruh bagian':p<=65?'Remedial bagian yang diperlukan':p<=85?'Tuntas':'Pengayaan';
+$('#qnext').onclick=()=>{if(++qi<Q.length)return rq();$('#qrun').classList.add('hidden');const r=$('#qres');r.classList.remove('hidden');let h=`<h2>Skor: ${sc} dari ${Q.length}</h2>`;
+ if(mode==='full'){if(!st.best||sc>st.best){st.best=sc;save();prog()}const n={1:3,2:3,3:4};h+='<div class="scroll"><table><tr><th>TP</th><th>Benar</th><th>Perkiraan</th><th>Saran tindak lanjut</th></tr>'+[1,2,3].map(t=>{const p=Math.round(tpOK[t]/n[t]*100);return`<tr><td>TP ${t}</td><td>${tpOK[t]}/${n[t]}</td><td>${p}%</td><td>${adv(p)}</td></tr>`}).join('')+'</table></div><p class="muted">Perkiraan hanya dari soal pilihan ganda; nilai TP resmi memakai PG + uraian sesuai modul ajar.</p>'}
+ else h+='<p>Catat skormu di LKPD 2 (skor tidak tersimpan otomatis pada mode ini).</p>';
+ r.innerHTML=h+'<button class="primary" id="again">Kembali ke menu</button>';$('#again').onclick=()=>{r.classList.add('hidden');$('#qmenu').classList.remove('hidden');$('#best').textContent=st.best?`Skor terbaik bank soal: ${st.best}/10`:''}};
+$('#mQuick').onclick=()=>start('quick');$('#mFull').onclick=()=>start('full');
+$('#best').textContent=st.best?`Skor terbaik bank soal: ${st.best}/10`:'';
+prog();
+</script></body></html>
